@@ -1,4 +1,5 @@
 using System.IO;
+using Unity.Robotics.ROSTCPConnector;
 using UnityEngine;
 
 // Temporary: auto-starts the simulation in Play mode when the process was
@@ -31,6 +32,9 @@ public class AutoPlaySim : MonoBehaviour
     {
         if (!System.Environment.CommandLine.Contains("-executeMethod VideoAutoPlay.Enter"))
             return;
+        var ros = ROSConnection.GetOrCreateInstance();
+        if (!ros.HasConnectionThread && !ros.ConnectOnStart)
+            ros.Connect();
         var go = new GameObject("AutoPlaySim");
         go.AddComponent<AutoPlaySim>();
     }
